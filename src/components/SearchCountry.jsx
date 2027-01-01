@@ -13,7 +13,7 @@ function SubmitSearchCountry(props) {
             value={searchCountry}
             onChange={(e) => setSearchCountry(e.target.value)}
             />
-            <button type="submit"   >
+            <button type="submit" >
                 Zoek land
             </button>
         </form>

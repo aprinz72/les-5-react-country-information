@@ -1,34 +1,42 @@
-main {
-    font-weight: bold;
-}
-img {
-    max-width: 40px;
+.world-map {
+    display: block;
+    width: 80%;
     height: auto;
-
-.Asia {
-    color: red;
+    margin: 0 auto;
+}
+.title {
+    text-align: center;
 }
 
-.Europe {
-    color: yellow;
+.country-flag {
+    max-width: 40px;
+        height: auto;
+    }
+    .Asia {
+        color: red;
+    }
 
-.Africa {
-    color: blue;
-}
+    .Europe {
+        color: yellow;
+    }
+    .Africa {
+        color: blue;
+    }
 
-.Oceania {
-    color: purple;
-}
+    .Oceania {
+        color: purple;
+    }
 
-.Americas {
-    color: green;
-}
+    .Americas {
+        color: green;
+    }
 
-.Polar {
-}
-
-.Antarctic-Ocean {
-}
-
-.Antarctic {
-}
+    .all-countries {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    .all-countries li {
+        width: 30%;
+    }
