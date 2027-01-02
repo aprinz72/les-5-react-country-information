@@ -8,35 +8,63 @@
     text-align: center;
 }
 
+.all-countries {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-flow: column;
+        grid-template-rows: repeat(84, auto);
+        list-style: none;
+        gap: 15px;
+    }
+
+.country-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+.country-item p {
+    color: black;
+    margin: 0;
+}
+
+.country-name {
+    position: relative;
+    top: 2px;
+}
+
+.country-heading {
+    width: 100%;
+    margin: 0;
+ }
+
 .country-flag {
     max-width: 40px;
-        height: auto;
-    }
-    .Asia {
-        color: red;
-    }
+    height: auto;
+    vertical-align: bottom;
+    margin-right: 10px;
+}
+.Asia {
+    color: red;
+}
 
-    .Europe {
-        color: yellow;
-    }
-    .Africa {
-        color: blue;
-    }
+.Europe {
+    color: #C5C000;
+}
+.Africa {
+    color: blue;
+}
 
-    .Oceania {
-        color: purple;
-    }
+.Oceania {
+    color: purple;
+}
 
-    .Americas {
-        color: green;
-    }
-
-    .all-countries {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-    }
-    .all-countries li {
-        width: 30%;
-    }
+.Americas {
+    color: green;
+}
+.SouthAmerica {
+    color: #76D976;
+}
+.Other {
+    color: gray;
+}

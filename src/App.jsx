@@ -16,6 +16,7 @@ function App() {
 
     async function getCountries() {
     const result = await axios.get('https://countries.dev/countries');
+    console.log([...new Set(result.data.map(country => country.subregion))]);
     setCountries(result.data.sort((opt1, opt2) => opt1.population - opt2.population));
     console.log(result.data[0].name);
     console.log([...new Set(result.data.map(country => country.region))]);
@@ -31,6 +32,7 @@ function App() {
         console.log(result.data);
         console.log(result.data[0].capital);
         console.log(result.data[0].population);
+
         setSearchCountry("")
         }
         catch (error) {
@@ -73,7 +75,7 @@ function App() {
                         and the capital is {infoSearchCountry[0].capital}
                 </p>
                     <p>
-                        It has a population of {roundPopulation(infoSearchCountry[0].population)} million people and it borders with {infoSearchCountry[0].borders.length} neighboring countries.
+                        It has a population of {roundPopulation(infoSearchCountry[0].population)} million people and it borders with {infoSearchCountry[0].borders?.length ?? 0} neighboring countries.
                     </p>
                 </>
             )}
@@ -81,30 +83,18 @@ function App() {
             <button onClick = {getCountries}>
                 Toon alle landen
                 </button>
-                <ul>
-                        {countries.length > 0 && (
-                            <>
-                                <li className={regioNaam(countries[0].region)}>
-                                    <img
-                                        className="country-flag"
-                                        src={countries[0].flags.svg} alt="Vlag" />
-                                    {countries[0].name}
-                                </li>
-                                <p>
-                                has a population of {countries[0].population} people.
-                                </p>
-                            </>
-                            )
-                        }
-                   </ul>
-
-            <ul className="all-countries">
+                <ul className="all-countries">
                 {countries.map(country => (
-                    <li className={regioNaam(country.region)} key = {country.alpha3Code} >
-                        <img
-                            className="country-flag"
-                            src={country.flags.svg} alt="Vlag" />
-                        {country.name}
+                    <li className={`country-item ${regioNaam(country.region, country.subregion)}`} key={country.alpha3Code}>
+                        <h3 className="country-heading">
+                            <img
+                                className="country-flag"
+                                src={country.flags.svg}
+                                alt="Vlag"
+                            />
+                            <span className="country-name">{country.name}</span>
+                        </h3>
+                       <p>Has a population of {country.population} people.</p>
                     </li>
                 ))}
             </ul>
